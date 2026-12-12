@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 輔助華語備課系統｜當代中文 1-4 冊</title>
+  <style>
+    :root {
+      --primary: #2b5b6c;
+      --accent: #d97742;
+      --bg: #f6f8f9;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #616e7c;
+    }
+    * { box-sizing: border-box; font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header {
+      background: linear-gradient(135deg, #2b5b6c 0%, #1d3f4b 100%);
+      color: #fff; padding: 36px 20px; text-align: center;
+    }
+    header h1 { margin: 0 0 8px; font-size: 1.9rem; letter-spacing: 1px; }
+    header p { margin: 0; opacity: 0.9; font-size: 1rem; }
+    .badge-bar { margin-top: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .badge { background: rgba(255,255,255,0.16); padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; }
+    .container { max-width: 1080px; margin: 28px auto 60px; padding: 0 20px; }
+    .section-title {
+      font-size: 1.25rem; font-weight: 700; color: var(--primary);
+      border-left: 5px solid var(--accent); padding-left: 12px; margin: 32px 0 16px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border-radius: 12px; padding: 20px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06); border: 1px solid #e4e7eb;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(0,0,0,0.1); }
+    .tag {
+      display: inline-block; font-size: 0.78rem; font-weight: 700;
+      padding: 3px 9px; border-radius: 6px; margin-bottom: 10px; width: fit-content;
+    }
+    .tag-base { background: #e6f0f3; color: #2b5b6c; }
+    .tag-custom { background: #fdeee6; color: #c05621; }
+    .card h3 { margin: 0 0 8px; font-size: 1.12rem; }
+    .card p { margin: 0 0 16px; color: var(--muted); font-size: 0.92rem; flex-grow: 1; }
+    .btn {
+      display: block; text-align: center; text-decoration: none;
+      background: var(--primary); color: #fff; padding: 10px 14px;
+      border-radius: 8px; font-weight: 600; font-size: 0.95rem;
+    }
+    .btn-custom { background: var(--accent); }
+    .btn:hover { opacity: 0.92; }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 20px; border-top: 1px solid #e4e7eb; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AI 輔助華語備課系統</h1>
+    <p>適用教材：《當代中文課程》第一冊至第四冊（TOCFL 準備級～進階級）</p>
+    <div class="badge-bar">
+      <span class="badge">生詞與語法簡報設計</span>
+      <span class="badge">多媒體表徵圖／影片腳本</span>
+      <span class="badge">課堂任務型學習單</span>
+      <span class="badge">L2 學習痛點自創工具</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-title">一、基礎必備備課工具（5 項）</div>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="tag tag-base">基礎工具 01</span>
+          <h3>生詞簡報製作提示詞生成器</h3>
+          <p>依《當代中文》冊別與生詞詞性，自動產出含拼音、英譯、搭配詞與情境例句的 Gamma / GPT 簡報提示詞。</p>
+        </div>
+        <a class="btn" href="tool1_vocab_ppt.html">開啟工具 →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag tag-base">基礎工具 02</span>
+          <h3>語法點簡報製作提示詞生成器</h3>
+          <p>輸入句型結構與冊別，依「情境導入 → 結構拆解 → 偏誤提醒 → 機械與交際練習」生成完整教學簡報提示詞。</p>
+        </div>
+        <a class="btn" href="tool2_grammar_ppt.html">開啟工具 →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag tag-base">基礎工具 03</span>
+          <h3>生詞示意表徵圖／影片生成器</h3>
+          <p>針對抽象或具體生詞，一鍵生成文生圖（DALL-E / Midjourney）與短影音（Sora / Runway）視覺化提示詞與分鏡。</p>
+        </div>
+        <a class="btn" href="tool3_visual_media.html">開啟工具 →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag tag-base">基礎工具 04</span>
+          <h3>教材與國教院等級比對資料庫</h3>
+          <p>快速對照《當代中文》1–4 冊、國教院臺灣華語文能力基準（TBCL）與 TOCFL 等級，並直連官方詞表查詢。</p>
+        </div>
+        <a class="btn" href="tool4_textbook_compare.html">開啟工具 →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag tag-base">基礎工具 05</span>
+          <h3>Information Gap（資訊差）工作單生成器</h3>
+          <p>自動將同一課生詞與語法拆分為 Student A 與 Student B 雙版本任務學習單，支援列印與課堂配對口說。</p>
+        </div>
+        <a class="btn" href="tool5_info_gap.html">開啟工具 →</a>
+      </div>
+    </div>
+
+    <div class="section-title">二、進階決勝自創工具（3 項）</div>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="tag tag-custom">自創工具 A｜漢字與詞彙痛點</span>
+          <h3>易混淆漢字／近義詞辨析生成器</h3>
+          <p>解決外籍生常寫錯形近字（如「買/賣」、「請/情」）與誤用近義詞（如「還是/或者」）痛點，一鍵生辨析表與練習題。</p>
+        </div>
+        <a class="btn btn-custom" href="tool6_confusing_chars.html">開啟工具 →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag tag-custom">自創工具 B｜口說與文化痛點</span>
+          <h3>華語文化情境角色扮演卡生成器</h3>
+          <p>結合臺灣生活文化（點餐、殺價、問路、客套拒絕），生成具交際目標與文化提示的雙人 Role-play 任務卡。</p>
+        </div>
+        <a class="btn btn-custom" href="tool7_roleplay_cards.html">開啟工具 →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag tag-custom">自創工具 C｜聽力與閱讀痛點</span>
+          <h3>課文挖空與聽力練習單一鍵產生器</h3>
+          <p>貼上《當代中文》課文或對話，自選挖空生詞、虛詞或語法點，即時生成「學生練習版」與「教師解答版」。</p>
+        </div>
+        <a class="btn btn-custom" href="tool8_listening_cloze.html">開啟工具 →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    多媒體與華語教學期末專題｜AI 輔助華語備課系統（匿名評選版）
+  </footer>
+</body>
+</html>
