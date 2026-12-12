@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>教材與國教院等級比對資料庫</title>
+  <style>
+    body { font-family: "Noto Sans TC", sans-serif; background: #f6f8f9; margin: 0; padding: 20px; color: #1f2933; }
+    .wrap { max-width: 900px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .back { text-decoration: none; color: #2b5b6c; font-weight: 700; }
+    h1 { margin: 0 0 12px; color: #2b5b6c; font-size: 1.5rem; }
+    .filter-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    select, input { padding: 10px; border: 1px solid #cbd2d9; border-radius: 8px; font-size: 1rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+    th, td { border: 1px solid #e4e7eb; padding: 10px 12px; text-align: left; font-size: 0.95rem; }
+    th { background: #2b5b6c; color: #fff; }
+    tr:nth-child(even) { background: #f8fafc; }
+    .links { margin-top: 22px; background: #f0f4f8; padding: 14px 18px; border-radius: 8px; }
+    .links a { color: #2b5b6c; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <a class="back" href="index.html">← 返回備課系統首頁</a>
+      <span>基礎工具 04</span>
+    </div>
+    <h1>《當代中文 1–4 冊》與國教院／TOCFL 等級比對參考</h1>
+    <p>協助華語教師快速對照《當代中文課程》第一至第四冊的程度定位、常見語法／詞彙特徵與官方查詢入口。</p>
+
+    <div class="filter-row">
+      <select id="volFilter" onchange="renderTable()">
+        <option value="ALL">全部冊別（第一冊～第四冊）</option>
+        <option value="第一冊">第一冊</option>
+        <option value="第二冊">第二冊</option>
+        <option value="第三冊">第三冊</option>
+        <option value="第四冊">第四冊</option>
+      </select>
+      <input id="kwFilter" type="text" placeholder="搜尋關鍵字（如：A1、補語、旅遊、職場）" oninput="renderTable()" />
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>教材冊別</th>
+          <th>對應 CEFR / TOCFL</th>
+          <th>核心溝通情境與語言重點</th>
+          <th>備課難度提醒</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+
+    <div class="links">
+      <strong>官方詞表與能力基準查詢連結：</strong>
+      <ul>
+        <li><a href="https://www.naer.edu.tw/" target="_blank" rel="noopener">國家教育研究院（NAER）臺灣華語文能力基準與詞彙查詢入口</a></li>
+        <li><a href="https://tocfl.edu.tw/" target="_blank" rel="noopener">華語文能力測驗（TOCFL）官方網站與詞彙等級參考</a></li>
+        <li><a href="https://mtc.ntnu.edu.tw/" target="_blank" rel="noopener">國立臺灣師範大學國語教學中心（MTC）《當代中文課程》相關資源</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+      { vol: '第一冊', level: 'CEFR A1 / TOCFL 準備級（入門）', focus: '自我介紹、家人朋友、時間日期、購物點餐、基本現在與未來事件、簡單問答句。', tip: '控制生詞數量與例句長度，多用拼音與直觀圖片輔助。' },
+      { vol: '第二冊', level: 'CEFR A2 / TOCFL 入門級（基礎）', focus: '日常作息細節、交通旅遊、租屋看病、經驗表達（過／了）、簡單比較與方向描述。', tip: '開始出現動詞補語、趨向與狀態概念，需強化正誤對比。' },
+      { vol: '第三冊', level: 'CEFR B1 / TOCFL 基礎級（進階初探）', focus: '人際互動、升學求職、生活習慣與文化差異、敘事連貫、表達意見與建議。', tip: '詞彙抽象度提高，需訓練搭配詞與語氣轉折，減少逐字翻譯。' },
+      { vol: '第四冊', level: 'CEFR B2 / TOCFL 進階級（中高階）', focus: '社會議題、職場溝通、價值觀討論、說明與論證、較複雜的書面與正式口語結構。', tip: '注重語體區分（口語 vs. 書面）、篇章銜接與立場表達。' }
+    ];
+
+    function renderTable() {
+      const vol = document.getElementById('volFilter').value;
+      const kw = document.getElementById('kwFilter').value.trim().toLowerCase();
+      const tbody = document.getElementById('tbody');
+      tbody.innerHTML = '';
+
+      data.filter(row => {
+        const matchVol = (vol === 'ALL' || row.vol === vol);
+        const matchKw = !kw || (row.vol + row.level + row.focus + row.tip).toLowerCase().includes(kw);
+        return matchVol && matchKw;
+      }).forEach(row => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td><strong>${row.vol}</strong></td><td>${row.level}</td><td>${row.focus}</td><td>${row.tip}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+    renderTable();
+  </script>
+</body>
+</html>
