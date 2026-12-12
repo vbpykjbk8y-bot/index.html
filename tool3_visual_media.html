@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生詞示意表徵圖／影片生成器</title>
+  <style>
+    body { font-family: "Noto Sans TC", sans-serif; background: #f6f8f9; margin: 0; padding: 20px; color: #1f2933; }
+    .wrap { max-width: 820px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .back { text-decoration: none; color: #2b5b6c; font-weight: 700; }
+    h1 { margin: 0 0 16px; color: #2b5b6c; font-size: 1.5rem; }
+    label { display: block; font-weight: 700; margin: 14px 0 6px; }
+    select, input, textarea { width: 100%; padding: 10px; border: 1px solid #cbd2d9; border-radius: 8px; font-size: 1rem; box-sizing: border-box; }
+    button { margin-top: 16px; background: #2b5b6c; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    button.copy { background: #d97742; margin-left: 8px; }
+    .output { margin-top: 20px; background: #f0f4f8; padding: 16px; border-radius: 8px; white-space: pre-wrap; border: 1px solid #d9e2ec; min-height: 160px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <a class="back" href="index.html">← 返回備課系統首頁</a>
+      <span>基礎工具 03</span>
+    </div>
+    <h1>生詞示意表徵圖／影片提示詞生成器</h1>
+
+    <label>目標生詞（《當代中文》1–4 冊）</label>
+    <input id="vocab" type="text" placeholder="例如：順便、划算、猶豫、忍不住" />
+
+    <label>詞彙類型</label>
+    <select id="type">
+      <option value="具體動作／物品（適合直觀畫面呈現）">具體動作／物品</option>
+      <option value="抽象副詞／語氣／情緒（需用前後對比或情境轉折呈現）">抽象副詞／語氣／情緒（建議用短影音或對比圖）</option>
+    </select>
+
+    <label>視覺媒材與風格</label>
+    <select id="style">
+      <option value="清新日系插畫風示意圖（適合做生詞閃卡，畫面乾淨、無多餘文字）">清新日系插畫風示意圖（生詞閃卡）</option>
+      <option value="短影音腳本與 AI 影片提示詞（10～15 秒情境轉折，清楚表現詞義）">短影音腳本＋AI 影片提示詞</option>
+    </select>
+
+    <button onclick="generate()">生成表徵圖／影片提示詞</button>
+    <button class="copy" onclick="copyText()">一鍵複製</button>
+
+    <div id="result" class="output">請輸入生詞後點擊生成...</div>
+  </div>
+
+  <script>
+    function generate() {
+      const vocab = document.getElementById('vocab').value.trim() || '（請填入生詞）';
+      const type = document.getElementById('type').value;
+      const style = document.getElementById('style').value;
+
+      const text = `【華語生詞視覺化提示詞｜目標詞：${vocab}】
+詞彙特性：${type}
+產出方向：${style}
+
+一、給 AI 生圖工具（Midjourney / DALL-E / 圖像生成）的英文提示詞：
+Clean editorial flat illustration in warm pastel tones depicting the meaning of Mandarin Chinese word "${vocab}" in a relatable Taiwanese everyday setting. Clear main subject, soft lighting, minimal background clutter, no text or letters inside the image, high legibility for language learners.
+
+二、給 AI 影片工具（Sora / Runway / Kling）或短影音拍攝的分鏡建議：
+- 鏡頭 1（0–4 秒）：建立日常情境，人物準備做某件事。
+- 鏡頭 2（4–9 秒）：帶出與「${vocab}」直接相關的動作或情緒變化，表情與肢體動作清楚。
+- 鏡頭 3（9–12 秒）：回到結果或互動反應，讓外籍生即使不看翻譯也能猜出「${vocab}」的意思。
+
+三、課堂使用小撇步：
+先秀出圖片或播放無字幕短影音，請學生猜測意思與搭配詞，再揭曉「${vocab}」與例句。`;
+
+      document.getElementById('result').textContent = text;
+    }
+
+    function copyText() {
+      navigator.clipboard.writeText(document.getElementById('result').textContent);
+      alert('已複製內容！');
+    }
+  </script>
+</body>
+</html>
