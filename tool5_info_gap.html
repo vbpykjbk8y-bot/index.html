@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Information Gap 工作單生成器</title>
+  <style>
+    body { font-family: "Noto Sans TC", sans-serif; background: #f6f8f9; margin: 0; padding: 20px; color: #1f2933; }
+    .wrap { max-width: 860px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .back { text-decoration: none; color: #2b5b6c; font-weight: 700; }
+    h1 { margin: 0 0 16px; color: #2b5b6c; font-size: 1.5rem; }
+    label { display: block; font-weight: 700; margin: 14px 0 6px; }
+    input, textarea, select { width: 100%; padding: 10px; border: 1px solid #cbd2d9; border-radius: 8px; font-size: 1rem; box-sizing: border-box; }
+    button { margin-top: 16px; background: #2b5b6c; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+    @media (max-width: 700px) { .cards { grid-template-columns: 1fr; } }
+    .sheet { border: 2px dashed #2b5b6c; border-radius: 10px; padding: 16px; background: #fafbfd; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <a class="back" href="index.html">← 返回備課系統首頁</a>
+      <span>基礎工具 05</span>
+    </div>
+    <h1>Information Gap（資訊差）工作單生成器</h1>
+
+    <label>課堂主題（如：安排週末行程、找合租室友、點餐與預算）</label>
+    <input id="topic" type="text" placeholder="例如：規劃週末臺北一日遊" />
+
+    <label>要求學生練習的目標生詞／句型</label>
+    <input id="target" type="text" placeholder="例如：打算、順便、除了……以外，還……" />
+
+    <label>列出 4 個缺漏資訊項目（每行一個，例如：時間、地點、交通方式、花費）</label>
+    <textarea id="items" rows="4" placeholder="星期六上午行程&#10;午餐地點&#10;交通方式&#10;預算上限"></textarea>
+
+    <button onclick="buildSheets()">生成 Student A / B 資訊差工作單</button>
+
+    <div class="cards">
+      <div id="sheetA" class="sheet">Student A 工作單預覽區</div>
+      <div id="sheetB" class="sheet">Student B 工作單預覽區</div>
+    </div>
+  </div>
+
+  <script>
+    function buildSheets() {
+      const topic = document.getElementById('topic').value.trim() || '華語口說任務';
+      const target = document.getElementById('target').value.trim() || '本課生詞與句型';
+      const lines = document.getElementById('items').value.split('\n').map(s => s.trim()).filter(Boolean);
+      const list = lines.length ? lines : ['項目 1', '項目 2', '項目 3', '項目 4'];
+
+      const aFill = list.filter((_, idx) => idx % 2 === 0);
+      const bFill = list.filter((_, idx) => idx % 2 === 1);
+
+      document.getElementById('sheetA').textContent =
+`【Student A 工作單】
+主題：${topic}
+任務說明：請與 Student B 互相提問，填滿你缺少的資訊（不可直接看對方的紙）。請盡量使用：${target}。
+
+・你需要問 Student B 的資訊：
+${aFill.length ? aFill.map(x => '  [ ？ ] ' + x + '：______________').join('\n') : '  （無）'}
+
+・你可以回答 Student B 的資訊：
+${bFill.length ? bFill.map(x => '  [ 有 ] ' + x + '：（請老師或學生填入已知內容）').join('\n') : '  （無）'}`;
+
+      document.getElementById('sheetB').textContent =
+`【Student B 工作單】
+主題：${topic}
+任務說明：請與 Student A 互相提問，填滿你缺少的資訊（不可直接看對方的紙）。請盡量使用：${target}。
+
+・你需要問 Student A 的資訊：
+${bFill.length ? bFill.map(x => '  [ ？ ] ' + x + '：______________').join('\n') : '  （無）'}
+
+・你可以回答 Student A 的資訊：
+${aFill.length ? aFill.map(x => '  [ 有 ] ' + x + '：（請老師或學生填入已知內容）').join('\n') : '  （無）'}`;
+    }
+  </script>
+</body>
+</html>
