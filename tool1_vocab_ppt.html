@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生詞簡報製作提示詞生成器</title>
+  <style>
+    body { font-family: "Noto Sans TC", sans-serif; background: #f6f8f9; margin: 0; padding: 20px; color: #1f2933; }
+    .wrap { max-width: 820px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .back { text-decoration: none; color: #2b5b6c; font-weight: 700; }
+    h1 { margin: 0 0 16px; color: #2b5b6c; font-size: 1.5rem; }
+    label { display: block; font-weight: 700; margin: 14px 0 6px; }
+    select, input, textarea { width: 100%; padding: 10px; border: 1px solid #cbd2d9; border-radius: 8px; font-size: 1rem; box-sizing: border-box; }
+    button { margin-top: 16px; background: #2b5b6c; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+    button.copy { background: #d97742; margin-left: 8px; }
+    .output { margin-top: 20px; background: #f0f4f8; padding: 16px; border-radius: 8px; white-space: pre-wrap; border: 1px solid #d9e2ec; min-height: 160px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <a class="back" href="index.html">← 返回備課系統首頁</a>
+      <span>基礎工具 01</span>
+    </div>
+    <h1>《當代中文》生詞簡報製作提示詞生成器</h1>
+
+    <label>選擇教材冊別與學習者程度</label>
+    <select id="level">
+      <option value="《當代中文課程》第一冊（TOCFL 準備級 / CEFR A1，初級上）">第一冊（TOCFL 準備級 / A1）</option>
+      <option value="《當代中文課程》第二冊（TOCFL 入門級 / CEFR A2，初級下）">第二冊（TOCFL 入門級 / A2）</option>
+      <option value="《當代中文課程》第三冊（TOCFL 基礎級 / CEFR B1，中級上）">第三冊（TOCFL 基礎級 / B1）</option>
+      <option value="《當代中文課程》第四冊（TOCFL 進階級 / CEFR B2，中級下）">第四冊（TOCFL 進階級 / B2）</option>
+    </select>
+
+    <label>課次與主題名稱</label>
+    <input id="lesson" type="text" placeholder="例如：第三課 週末你做什麼？" />
+
+    <label>輸入目標生詞（請用頓號或換行分隔）</label>
+    <textarea id="words" rows="4" placeholder="例如：打算、運動、游泳、方便、順便"></textarea>
+
+    <label>簡報目標工具與風格</label>
+    <select id="platform">
+      <option value="Gamma AI 簡報（直接貼入「貼上文字」模式生成投影片）">Gamma AI 簡報</option>
+      <option value="ChatGPT / Claude 產出投影片逐頁大綱與講者備忘錄">ChatGPT / Claude 簡報逐頁腳本</option>
+      <option value="Canva 魔術設計投影片大綱">Canva 魔術設計</option>
+    </select>
+
+    <button onclick="generate()">生成教學簡報提示詞</button>
+    <button class="copy" onclick="copyText()">一鍵複製提示詞</button>
+
+    <div id="result" class="output">請填寫上方資訊後點擊「生成教學簡報提示詞」...</div>
+  </div>
+
+  <script>
+    function generate() {
+      const level = document.getElementById('level').value;
+      const lesson = document.getElementById('lesson').value.trim() || '本課主題';
+      const words = document.getElementById('words').value.trim() || '（請填入本課生詞）';
+      const platform = document.getElementById('platform').value;
+
+      const prompt = `請擔任一位資深對外華語教師，為教材【${level}】的「${lesson}」設計一份課堂生詞教學簡報大綱，格式需完全適用於【${platform}】。
+
+【目標生詞清單】
+${words}
+
+【簡報結構與華語教學規範】
+1. 第 1 頁（封面）：課次標題、學習目標（Can-do statements）與熱身提問。
+2. 逐詞教學頁（每個生詞 1 頁）：
+   - 繁體漢字（標註漢語拼音與聲調）
+   - 詞性標註（如：V、N、Adj、Adv、Vo）與精準英文釋義
+   - 常見搭配詞（Collocations，2～3 組，嚴格控制在該冊程度內）
+   - 2 個貼近臺灣生活情境的例句（例句用詞不可超出${level}範圍）
+   - 1 個師生互動提問（ICQs / 引導學生開口造句的問題）
+   - 建議配圖畫面描述（方便老師直接插圖）
+3. 總複習遊戲頁：設計 1 個結合本課所有生詞的「看圖說詞」或「情境填空」全班搶答活動。
+
+請使用清晰的分頁符號（---）分隔每一張投影片，語言以繁體中文為主、必要處輔以英文。`;
+
+      document.getElementById('result').textContent = prompt;
+    }
+
+    function copyText() {
+      const text = document.getElementById('result').textContent;
+      navigator.clipboard.writeText(text);
+      alert('已複製提示詞！可直接貼到 Gamma 或 ChatGPT 使用。');
+    }
+  </script>
+</body>
+</html>
